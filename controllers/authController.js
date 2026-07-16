@@ -24,9 +24,10 @@ export async function signup(req, res) {
   const token = signToken(user._id);
   setTokenCookie(res, token);
 
-  res
-    .status(201)
-    .json({ user: { id: user._id, name: user.name, email: user.email } });
+  res.status(201).json({
+    user: { id: user._id, name: user.name, email: user.email },
+    token,
+  });
 }
 
 export async function login(req, res) {
@@ -45,9 +46,10 @@ export async function login(req, res) {
   const token = signToken(user._id);
   setTokenCookie(res, token);
 
-  res
-    .status(200)
-    .json({ user: { id: user._id, name: user.name, email: user.email } });
+  res.status(200).json({
+    user: { id: user._id, name: user.name, email: user.email },
+    token,
+  });
 }
 
 export async function logout(req, res) {
