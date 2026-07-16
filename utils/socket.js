@@ -23,7 +23,12 @@ export function initSocket(httpServer) {
   });
 
   io.use((socket, next) => {
-    const token = parseCookie(socket.handshake.headers.cookie, "token");
+    // Prefer the token sent explicitly by the client (works cross-site,
+    // e.g. mobile Safari blocking third-party cookies). Fall back to the
+    // cookie for same-site local dev.
+    const handshakeToken = socket.handshake.auth?.token;
+    const cookieToken = parseCookie(socket.handshake.headers.cookie, "token");
+    const token = handshakeToken || cookieToken;
 
     if (!token) {
       return next(new Error("Not authorized"));
