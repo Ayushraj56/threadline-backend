@@ -11,6 +11,10 @@ import { initSocket } from "./utils/socket.js";
 
 const app = express();
 
+app.get("/", (req, res) => {
+  res.json({ status: "ok", message: "Threadline backend is running" });
+});
+
 app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
 app.use(express.json());
 app.use(cookieParser());
